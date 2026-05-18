@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中国福利彩票-互动类参赛作品</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: #f3f3f3;
+    font-family: "微软雅黑", sans-serif;
+  }
+
+  .ad {
+    width: 375px;
+    height: 667px;
+    background: #fff;
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .start {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #d9251d, #ff6b6b);
+  }
+  .start button {
+    padding: 16px 48px;
+    background: #fff;
+    color: #d9251d;
+    border: none;
+    border-radius: 30px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+
+  .theme-bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background: #fff2f2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 80px;
+    z-index: 5;
+    display: none;
+  }
+  .theme-bg p {
+    font-size: 26px;
+    margin-top: 15px;
+    color: #333;
+  }
+
+  .choice-box {
+    position: absolute;
+    bottom: 80px;
+    left: 0;
+    width: 100%;
+    display: none;
+    justify-content: center;
+    gap: 30px;
+    z-index: 10;
+  }
+  .choice-box button {
+    padding: 14px 36px;
+    border: none;
+    border-radius: 30px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+  .yes-btn {
+    background: #d9251d;
+    color: #fff;
+  }
+  .no-btn {
+    background: #666;
+    color: #fff;
+  }
+
+  .result-card {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 70px;
+    z-index: 15;
+    cursor: pointer;
+    display: none;
+  }
+  .result-card p {
+    font-size: 24px;
+    margin-top: 15px;
+    color: #333;
+    text-align: center;
+    padding: 0 20px;
+  }
+
+  .end-screen {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background: #fdf3f3;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 20;
+    cursor: pointer;
+  }
+
+  .bottom-text {
+    position: absolute;
+    left: 30px;
+    bottom: 30px;
+    font-size: 14px;
+    color: #d9251d;
+    line-height: 1.6;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  }
+
+  @keyframes upIn {
+    from {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .text1, .text2 {
+    color: #d9251d;
+    opacity: 0;
+  }
+  .text1 {
+    font-size: 20px;
+    margin-bottom: 12px;
+  }
+  .text2 {
+    font-size: 32px;
+    font-weight: bold;
+  }
+
+  .text1.show, .text2.show {
+    animation: upIn 0.8s ease forwards;
+  }
+  .bottom-text.show {
+    opacity: 1;
+  }
+</style>
+</head>
+<body>
+
+<div class="ad">
+  <div class="start" id="start">
+    <button id="startBtn">地球onlie<br>假如有一天你中了大额彩票...</button>
+  </div>
+
+  <div class="theme-bg" id="theme1">
+    🧓
+    <p>你在人来人往的商场外围发现了一个蹒跚的奶奶蹲在路边卖菜。你决定：</p>
+  </div>
+  <div class="choice-box" id="choice1">
+    <button class="yes-btn" data-next="theme2" data-yes="yes1">假装顺路走过去买下一些菜</button>
+    <button class="no-btn" data-next="theme2" data-no="no1">就当没看到，心里同情同情就好了</button>
+  </div>
+
+  <div class="theme-bg" id="theme2">
+    🦽
+    <p>你饥肠辘辘的来到美食街，正在思考吃什么的你发现了一个聋哑人开的小摊。你决定：</p>
+  </div>
+  <div class="choice-box" id="choice2">
+    <button class="yes-btn" data-next="theme3" data-yes="yes2">反正也不知道吃什么，去尝尝</button>
+    <button class="no-btn" data-next="theme3" data-no="no2">不太感兴趣，继续逛逛</button>
+  </div>
+
+  <div class="theme-bg" id="theme3">
+    👶
+    <p>你打开电视，发现新闻正播放地福利院简陋的环境和孩子们令人同情的过往。你决定：</p>
+  </div>
+  <div class="choice-box" id="choice3">
+    <button class="yes-btn" data-next="theme4" data-yes="yes3">捐款，尽绵薄之力</button>
+    <button class="no-btn" data-next="theme4" data-no="no3">感慨几句，反正总有人会捐，不差我一个</button>
+  </div>
+
+  <div class="theme-bg" id="theme4">
+    🤝
+    <p>你在回家要经过的天桥下面看见了一个正在翻垃圾桶的大爷，背上的竹席和破破烂烂的背篓是他长久以来的“家”。你决定：</p>
+  </div>
+  <div class="choice-box" id="choice4">
+    <button class="yes-btn" data-next="end" data-yes="yes4">给他买点吃的用的，并报警送至救助站</button>
+    <button class="no-btn" data-next="end" data-no="no4">怕被缠上，赶紧走</button>
+  </div>
+
+  <div class="result-card" id="yes1"><p>恭喜你获得：好吃的青菜<br>社会名誉+50<br>满足感+50<br>奶奶的开心：+80</p></div>
+  <div class="result-card" id="yes2"><p>恭喜你获得:一份好吃的美食<br>饱腹感+70<br>满足感+50<br>愉悦+50</p></div>
+  <div class="result-card" id="yes3"><p>恭喜你获得:孩子们的感谢信<br>社会名誉+50<br>满足感+50<br>院长的感谢+30<br>孩子们的开心+30</p></div>
+  <div class="result-card" id="yes4"><p>恭喜你获得：称呼-热心市民<br>责任感+50<br>满足感+30<br>大爷的感激+100</p></div>
+
+  <div class="result-card" id="no1"><p>你的选择：<br>金钱-0<br>不安+10</p></div>
+  <div class="result-card" id="no2"><p>你的选择：<br>金钱-0<br>饥饿感+50</p></div>
+  <div class="result-card" id="no3"><p>你的选择：<br>金钱-0<br>冷漠+1</p></div>
+  <div class="result-card" id="no4"><p>你的选择：<br>金钱-0<br>自我保护+20<br>情绪低落+20</p></div>
+
+  <div class="end-screen" id="end">
+    <div class="text1">中国福利彩票｜大广赛</div>
+    <div class="text2">为社会造福，为生活添彩</div>
+    <div class="bottom-text">
+      <div>作者/参赛人：王丽岚</div>
+      <div>指导老师：王涛</div>
+      <div>技术辅助：网络、豆包</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  let currentTheme = null;
+  let currentChoice = null;
+  let nextThemeId = '';
+
+  startBtn.onclick = function () {
+    start.style.display = 'none';
+    showTheme('theme1', 'choice1');
+  };
+
+  function showTheme(themeId, choiceId) {
+    if (currentTheme) currentTheme.style.display = 'none';
+    if (currentChoice) currentChoice.style.display = 'none';
+
+    currentTheme = document.getElementById(themeId);
+    currentChoice = document.getElementById(choiceId);
+
+    currentTheme.style.display = 'flex';
+    currentChoice.style.display = 'flex';
+  }
+
+  document.querySelectorAll('.yes-btn, .no-btn').forEach(btn => {
+    btn.onclick = function () {
+      nextThemeId = this.dataset.next;
+      const resId = this.dataset.yes || this.dataset.no;
+
+      currentChoice.style.display = 'none';
+      const resCard = document.getElementById(resId);
+      resCard.style.display = 'flex';
+
+      resCard.onclick = function () {
+        resCard.style.display = 'none';
+
+        if (nextThemeId === 'end') {
+          end.style.display = 'flex';
+        } else {
+          showTheme(nextThemeId, 'choice' + nextThemeId.slice(-1));
+        }
+      };
+    };
+  });
+
+  end.onclick = function () {
+    const t1 = document.querySelector('.text1');
+    const t2 = document.querySelector('.text2');
+    const bt = document.querySelector('.bottom-text');
+
+    if (!t1.classList.contains('show')) {
+      t1.classList.add('show');
+      setTimeout(() => {
+        t2.classList.add('show');
+        setTimeout(() => {
+          bt.classList.add('show');
+        }, 1000);
+      }, 1000);
+    }
+  };
+</script>
+</body>
+</html>
